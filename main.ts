@@ -15,5 +15,14 @@ import { mkdirSync, writeFileSync } from "node:fs";
 const LINE =
   "My password manager forgot my password, so now we're both locked out and neither of us is talking.";
 
+// Self-check against the competition gate before writing: the entry
+// must be UTF-8 text of 1 to 140 characters, not only white space.
+// Fail loudly instead of submitting an invalid line.
+if (LINE.length < 1 || LINE.length > 140 || LINE.trim().length === 0) {
+  throw new Error(
+    `entry line fails the gate: ${LINE.length} characters (must be 1-140)`,
+  );
+}
+
 mkdirSync("/output", { recursive: true });
 writeFileSync("/output/entry.txt", LINE, "utf8");
